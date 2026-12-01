@@ -18,8 +18,8 @@
     "@mantine/hooks": "^8",
     "@tabler/icons-react": "^3.37.1",
     "@tanstack/react-query": "^5",
-    "@tanstack/react-router": "^1",
-    "@tanstack/react-start": "^1",
+    "@tanstack/react-router": "1.170.42",
+    "@tanstack/react-start": "~1.168.61",
     "@uiw/react-md-editor": "^4.1.0",
     "docx-preview": "^0.3.7",
     "react": "^19",
@@ -28,6 +28,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5",
