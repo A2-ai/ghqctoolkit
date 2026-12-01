@@ -35,21 +35,21 @@ pub struct GitCommit {
 #[derive(thiserror::Error, Debug)]
 pub enum GitFileOpsError {
     #[error("Failed to find git object: {0}")]
-    ObjectError(gix::object::find::existing::Error),
+    ObjectError(gix::Error),
     #[error("Failed to parse commit: {0}")]
-    CommitError(gix::object::try_into::Error),
+    CommitError(gix::Error),
     #[error("Failed to get commit tree: {0}")]
-    TreeError(gix::object::commit::Error),
+    TreeError(gix::Error),
     #[error("Failed to convert object to tree: {0}")]
-    ObjectToTreeError(gix::object::try_into::Error),
+    ObjectToTreeError(gix::Error),
     #[error("Failed to get signature: {0}")]
-    SignatureError(gix::objs::decode::Error),
+    SignatureError(gix::Error),
     #[error("Author not found for file: {0:?}")]
     AuthorNotFound(PathBuf),
     #[error("File not found at commit: {0:?}")]
     FileNotFoundAtCommit(PathBuf),
     #[error("Failed to read file content: {0}")]
-    BlobError(gix::object::try_into::Error),
+    BlobError(gix::Error),
     #[error("Failed to decode file content: {0:?}")]
     EncodingError(PathBuf),
     /// The named branch ref isn't reachable locally — the user likely needs
@@ -62,7 +62,7 @@ pub enum GitFileOpsError {
     #[error("Branch lookup failed: {0}")]
     BranchLookupFailed(String),
     #[error("Failed to get HEAD ID: {0}")]
-    HeadIdError(gix::reference::head_id::Error),
+    HeadIdError(gix::Error),
     #[error("Failed to access repository: {0}")]
     RepositoryError(#[from] crate::git::GitInfoError),
     #[error("Directory not found in git tree: {0}")]

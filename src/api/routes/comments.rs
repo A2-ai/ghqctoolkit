@@ -220,7 +220,7 @@ pub async fn review_issue<G: GitProvider + 'static>(
 fn parse_str_as_commit(commit: &str) -> Result<ObjectId, ApiError> {
     commit
         .parse()
-        .map_err(|e: gix::hash::decode::Error| ApiError::BadRequest(e.to_string()))
+        .map_err(|e: gix::Error| ApiError::BadRequest(e.to_string()))
 }
 
 pub(crate) async fn get_blocking_qc_status<G: GitProvider>(

@@ -180,7 +180,7 @@ impl GitCli for GitCommand {
         log::debug!("Found remote URL: {}", url_str);
 
         // Parse the URL using gix
-        gix::url::parse(url_str.as_bytes().into()).map_err(|e| {
+        gix::url::parse(url_str.as_bytes()).map_err(|e| {
             GitCliError::InvalidRemoteUrl(format!("Failed to parse '{}': {}", url_str, e))
         })
     }

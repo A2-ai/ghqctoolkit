@@ -632,7 +632,7 @@ pub fn determine_config_dir(
 
     if let Ok(url_str) = env.var("GHQC_CONFIG_REPO") {
         log::debug!("GHQC_CONFIG_REPO found: {url_str}");
-        let url = gix::url::parse(url_str.as_str().into()).map_err(|error| {
+        let url = gix::url::parse(url_str.as_str()).map_err(|error| {
             ConfigurationError::InvalidGitUrl {
                 url: url_str,
                 error,
@@ -792,10 +792,7 @@ pub enum ConfigurationError {
     #[error("Failed to determine config dir: {0}")]
     ConfigDir(String),
     #[error("Invalid git url {url}: {error}")]
-    InvalidGitUrl {
-        url: String,
-        error: gix::url::parse::Error,
-    },
+    InvalidGitUrl { url: String, error: gix::Error },
     #[error("Git action failed: {0}")]
     GitAction(#[from] crate::git::GitCliError),
     #[error("Failed to determine git status: {0}")]

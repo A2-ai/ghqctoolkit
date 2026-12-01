@@ -392,7 +392,7 @@ pub async fn create_round<G: GitProvider + 'static>(
     let start_commit: gix::ObjectId = request
         .start_commit
         .parse()
-        .map_err(|e: gix::hash::decode::Error| ApiError::BadRequest(e.to_string()))?;
+        .map_err(|e: gix::Error| ApiError::BadRequest(e.to_string()))?;
 
     let issue = state.git_info().get_issue(number).await?;
     let comments = get_issue_comments(&issue, state.disk_cache(), state.git_info()).await?;

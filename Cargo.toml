@@ -4,9 +4,9 @@ version = "0.8.0-rc2"
 edition = "2024"
 
 [dependencies]
-gix = { version = "0.73", default-features = false, features = [
+gix = { version = "0.91", default-features = false, features = [
   # core git features
-  "basic", "extras", "credentials", "worktree-mutation",
+  "basic", "extras", "credentials", "worktree-mutation", "sha1",
   # revision walking support
   "revision",
   # required for cloning over HTTPS:
@@ -46,7 +46,7 @@ open = { version = "5", optional = true }
 mime_guess = { version = "2", optional = true }
 tar = "0.4"
 flate2 = "1.1"
-calamine = "0.31.0"
+calamine = "0.39"
 lopdf = "0.42"
 typst = "0.14"
 typst-kit = { version = "0.14", features = ["embed-fonts"] }

@@ -74,7 +74,7 @@ pub async fn setup_configuration_repo<G: GitProvider + 'static, C: GitCli + Send
         }
     }
 
-    let url = gix::url::parse(body.url.as_bytes().into())
+    let url = gix::url::parse(body.url.as_bytes())
         .map_err(|e| ApiError::BadRequest(format!("Invalid git URL: {e}")))?;
 
     let config_dir = state.configuration.read().await.path.clone();

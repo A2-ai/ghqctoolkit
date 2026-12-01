@@ -8,11 +8,11 @@ use std::path::Path;
 #[derive(thiserror::Error, Debug)]
 pub enum GitRepositoryError {
     #[error("Failed to get HEAD reference: {0}")]
-    HeadError(gix::reference::find::existing::Error),
+    HeadError(gix::Error),
     #[error("Repository is in detached HEAD state")]
     DetachedHead,
     #[error("Failed to get HEAD ID: {0}")]
-    HeadIdError(gix::reference::head_id::Error),
+    HeadIdError(gix::Error),
     #[error("Failed to access repository: {0}")]
     RepositoryError(#[from] crate::git::GitInfoError),
     #[error("Failed to find remote: {0}")]

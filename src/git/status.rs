@@ -82,21 +82,21 @@ impl fmt::Display for GitStatus {
 #[derive(thiserror::Error, Debug)]
 pub enum GitStatusError {
     #[error("Failed to get HEAD reference: {0}")]
-    HeadError(gix::reference::find::existing::Error),
+    HeadError(gix::Error),
     #[error("Failed to get worktree status: {0}")]
-    StatusError(gix::status::Error),
+    StatusError(gix::Error),
     #[error("Failed to iterate worktree status: {0}")]
-    StatusIterError(gix::status::into_iter::Error),
+    StatusIterError(gix::Error),
     #[error("Failed to process worktree entry: {0}")]
-    StatusEntryError(gix::status::index_worktree::Error),
+    StatusEntryError(gix::Error),
     #[error("Failed to get remote reference: {0}")]
-    RemoteError(gix::reference::find::existing::Error),
+    RemoteError(gix::Error),
     #[error("No remote found for tracking branch")]
     NoRemote,
     #[error("Failed to walk revision history: {0}")]
-    RevWalkError(gix::revision::walk::Error),
+    RevWalkError(gix::Error),
     #[error("Failed to traverse commits: {0}")]
-    TraverseError(gix::revision::walk::iter::Error),
+    TraverseError(gix::Error),
     #[error("Failed to access repository: {0}")]
     RepositoryError(#[from] crate::git::GitInfoError),
     #[error("Failed to fetch from remote: {0}")]
@@ -126,9 +126,8 @@ impl GitStatusOps for GitInfo {
                 .to_string()
         } else {
             return Err(GitStatusError::HeadError(
-                gix::reference::find::existing::Error::NotFound {
-                    name: gix::refs::PartialName::try_from("HEAD").unwrap(),
-                },
+                gix::error::Message::new("The reference \"HEAD\" could not be found")
+                    .not_found_error(),
             ));
         };
 
@@ -140,9 +139,10 @@ impl GitStatusOps for GitInfo {
             Err(_) => {
                 // Count local commits since no upstream exists
                 let local_revwalk = repo.rev_walk([head.id().ok_or_else(|| {
-                    GitStatusError::HeadError(gix::reference::find::existing::Error::NotFound {
-                        name: gix::refs::PartialName::try_from("HEAD").unwrap(),
-                    })
+                    GitStatusError::HeadError(
+                        gix::error::Message::new("The reference \"HEAD\" could not be found")
+                            .not_found_error(),
+                    )
                 })?]);
                 let local_commits: Vec<ObjectId> = local_revwalk
                     .all()
@@ -155,18 +155,20 @@ impl GitStatusOps for GitInfo {
                     local_commits.len()
                 );
                 let local_commit_id = head.id().ok_or_else(|| {
-                    GitStatusError::HeadError(gix::reference::find::existing::Error::NotFound {
-                        name: gix::refs::PartialName::try_from("HEAD").unwrap(),
-                    })
+                    GitStatusError::HeadError(
+                        gix::error::Message::new("The reference \"HEAD\" could not be found")
+                            .not_found_error(),
+                    )
                 })?;
                 return Ok((local_commit_id.into(), GitState::Ahead(local_commits)));
             }
         };
 
         let local_commit_id = head.id().ok_or_else(|| {
-            GitStatusError::HeadError(gix::reference::find::existing::Error::NotFound {
-                name: gix::refs::PartialName::try_from("HEAD").unwrap(),
-            })
+            GitStatusError::HeadError(
+                gix::error::Message::new("The reference \"HEAD\" could not be found")
+                    .not_found_error(),
+            )
         })?;
         let remote_commit_id = upstream_ref.id();
 
