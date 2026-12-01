@@ -36,9 +36,9 @@ use crate::utils::EnvProvider;
 #[derive(thiserror::Error, Debug)]
 pub enum GitInfoError {
     #[error("Failed to open git repository")]
-    RepoOpen(gix::open::Error),
+    RepoOpen(gix::Error),
     #[error("Failed to find remote")]
-    RemoteNotFound(gix::remote::find::existing::Error),
+    RemoteNotFound(gix::Error),
     #[error("No remote configured")]
     NoRemote,
     #[error("No remote URL configured")]

@@ -1277,11 +1277,11 @@ async fn main() -> Result<()> {
             }
             ConfigurationCommands::Setup { git } => {
                 let url = if let Some(git) = git {
-                    gix::url::parse(git.as_str().into())
+                    gix::url::parse(git.as_str())
                         .map_err(|e| anyhow!("provided url {git} is not a valid git url: {e}"))?
                 } else {
                     if let Ok(git) = std::env::var("GHQC_CONFIG_REPO") {
-                        gix::url::parse(git.as_str().into()).map_err(|e| {
+                        gix::url::parse(git.as_str()).map_err(|e| {
                             anyhow!("GHQC_CONFIG_REPO value {git} is not a valid git url: {e}")
                         })?
                     } else {
