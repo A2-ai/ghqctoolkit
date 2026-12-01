@@ -10,7 +10,7 @@ import type { RequestHandler } from '@tanstack/react-start/server'
 // correctly behind a proxy with an unknown prefix (e.g. Posit Workbench /s/<id>/p/<id>/).
 const fetch = createStartHandler({
   handler: defaultStreamHandler,
-  transformAssetUrls: '.',
+  transformAssets: '.',
 })
 
 export type ServerEntry = { fetch: RequestHandler<Register> }
