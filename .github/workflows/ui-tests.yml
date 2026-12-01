@@ -6,9 +6,11 @@ on:
       - main
     paths:
       - 'ui/**'
+      - '.github/workflows/ui-tests.yml'
   pull_request:
     paths:
       - 'ui/**'
+      - '.github/workflows/ui-tests.yml'
 
 jobs:
   playwright:
